@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>RP Mastermind - FiveM Terimler Sözlüğü</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1025 50%, #0f0a1a 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #8B5CF6, #A855F7, #D946EF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #9CA3AF;
+            font-size: 14px;
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            background: rgba(139, 92, 246, 0.1);
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 16px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.15);
+        }
+
+        .search-input::placeholder {
+            color: #6B7280;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            opacity: 0.6;
+        }
+
+        /* Category Cards */
+        .categories {
+            display: grid;
+            gap: 12px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(30, 20, 50, 0.8), rgba(20, 15, 35, 0.9));
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 16px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-card:hover, .category-card:active {
+            transform: translateY(-2px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.2);
+        }
+
+        .category-icon {
+            font-size: 36px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 14px;
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .category-count {
+            font-size: 13px;
+            color: #9CA3AF;
+        }
+
+        .category-arrow {
+            color: #8B5CF6;
+            font-size: 20px;
+        }
+
+        /* Terms Screen */
+        .terms-screen {
+            display: none;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.15);
+            border: none;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(139, 92, 246, 0.25);
+        }
+
+        .terms-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.1));
+            border-radius: 16px;
+        }
+
+        .terms-header-icon {
+            font-size: 40px;
+        }
+
+        .terms-header-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .terms-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .term-card {
+            background: rgba(30, 20, 50, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .term-card:hover, .term-card:active {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .term-card.expanded {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .term-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .term-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: #A855F7;
+        }
+
+        .term-expand {
+            color: #8B5CF6;
+            transition: transform 0.3s;
+        }
+
+        .term-card.expanded .term-expand {
+            transform: rotate(180deg);
+        }
+
+        .term-description {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(139, 92, 246, 0.2);
+            color: #D1D5DB;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .term-card.expanded .term-description {
+            display: block;
+        }
+
+        /* Search Results */
+        .search-results {
+            display: none;
+        }
+
+        .search-results-title {
+            font-size: 18px;
+            color: #9CA3AF;
+            margin-bottom: 15px;
+        }
+
+        .search-result-card {
+            background: rgba(30, 20, 50, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-result-card:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .search-result-category {
+            font-size: 12px;
+            color: #8B5CF6;
+            margin-bottom: 5px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #6B7280;
+        }
+
+        .no-results-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* PWA Install Banner */
+        .install-banner {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #8B5CF6, #A855F7);
+            padding: 16px 20px;
+            border-radius: 16px;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .install-banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .install-banner-text {
+            font-size: 14px;
+        }
+
+        .install-btn {
+            background: #fff;
+            color: #8B5CF6;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .install-close {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #1a1025;
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-card, .term-card {
+            animation: fadeIn 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home-screen">
+            <div class="header">
+                <div class="logo">🎮</div>
+                <h1 class="title">RP Mastermind</h1>
+                <p class="subtitle">FiveM RP Terimler Sözlüğü</p>
+            </div>
+
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="search-input" placeholder="Terim ara...">
+            </div>
+
+            <div class="categories" id="categories"></div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+
+        <!-- Terms Screen -->
+        <div id="terms-screen" class="terms-screen">
+            <button class="back-btn" onclick="goBack()">
+                <span>←</span> Geri
+            </button>
+            <div class="terms-header">
+                <span class="terms-header-icon" id="terms-icon"></span>
+                <h2 class="terms-header-title" id="terms-title"></h2>
+            </div>
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="terms-search" placeholder="Bu kategoride ara...">
+            </div>
+            <div class="terms-list" id="terms-list"></div>
+        </div>
+    </div>
+
+    <!-- Install Banner -->
+    <div class="install-banner" id="install-banner">
+        <button class="install-close" onclick="closeInstallBanner()">×</button>
+        <div class="install-banner-content">
+            <span class="install-banner-text">📱 Ana ekrana ekle!</span>
+            <button class="install-btn" onclick="installApp()">Ekle</button>
+        </div>
+    </div>
+
+    <script>
+        // FiveM Terimleri Data
+        const fivemData = {
+            "Genel RP Terimleri": {
+                "icon": "📚",
+                "terms": {
+                    "RP (Roleplay)": "Rol yapma. Oyunda bir karakter canlandırarak o karakterin hayatını yaşamak.",
+                    "IC (In Character)": "Karakter içi. Oyun içinde karakteriniz olarak konuşmak ve davranmak.",
+                    "OOC (Out of Character)": "Karakter dışı. Oyun dışı, gerçek hayattaki kişiliğinizle konuşmak.",
+                    "Fail RP": "Mantıksız veya kurallara aykırı rol yapma. Gerçek hayatta yapılmayacak şeyler yapmak.",
+                    "Powergaming": "Karşı tarafa şans tanımadan aksiyon almak. /me ile imkansız şeyler yapmak.",
+                    "Metagaming": "OOC bilgiyi IC'de kullanmak. Stream'den veya Discord'dan öğrenilen bilgiyi oyunda kullanmak.",
+                    "RDM (Random Deathmatch)": "Sebepsiz yere birini öldürmek. RP sebebi olmadan ateş açmak.",
+                    "VDM (Vehicle Deathmatch)": "Araçla sebepsiz birine çarpmak veya öldürmeye çalışmak.",
+                    "NLR (New Life Rule)": "Yeni hayat kuralı. Öldükten sonra o bölgeye veya RP'ye belirli süre dönmemek.",
+                    "Safezon": "Güvenli bölge. Bu bölgelerde suç işlenemez ve saldırı yapılamaz.",
+                    "Green Zone": "Safezon ile aynı. Hastane, karakol girişleri gibi yerler.",
+                    "Fear RP": "Korku RP'si. Silah doğrultulduğunda veya tehdit altındayken korkmak ve teslim olmak.",
+                    "Revenge Kill": "İntikam öldürmesi. Seni öldüren kişiyi NLR'yi ihlal ederek öldürmeye çalışmak.",
+                    "Combat Log": "Çatışma anında oyundan çıkmak. Yasaklanma sebebi.",
+                    "GTA Driving": "Gerçekçi olmayan, GTA tarzı çılgın araç kullanımı.",
+                    "Cop Baiting": "Polisleri kasıtlı olarak kışkırtmak veya peşine takmak.",
+                    "Stream Snipe": "Yayıncının stream'ini izleyip konumunu öğrenmek ve oyunda bulmak.",
+                    "/me": "Karakter aksiyon komutu. Örnek: /me cüzdanını çıkarır",
+                    "/do": "Çevre veya durum tarifi. Örnek: /do Cüzdanın içinde 500$ var mı?",
+                    "Karakter Geçmişi": "Karakterinizin hikayesi, nereden geldiği, ne iş yaptığı vb.",
+                    "Perma Death": "Kalıcı ölüm. Karakterin tamamen ölmesi ve bir daha oynanamaması."
+                }
+            },
+            "LSPD (Polis)": {
+                "icon": "👮",
+                "terms": {
+                    "10-4": "Anlaşıldı, tamam.",
+                    "10-6": "Meşgulüm.",
+                    "10-7": "Görev dışı.",
+                    "10-8": "Görevdeyim, hazırım.",
+                    "10-13": "Acil destek gerekli! Tüm birimler yardıma!",
+                    "10-20": "Konum nedir? / Konumum şu an...",
+                    "10-31": "Suç işleniyor.",
+                    "10-70": "Silahlı kişi/durum.",
+                    "10-80": "Takip başladı.",
+                    "10-99": "Acil durum! Memur tehlikede!",
+                    "Code 1": "Acele etmeden git, normal seyir.",
+                    "Code 2": "Hızlı git ama siren yok.",
+                    "Code 3": "Acil! Siren ve ışıklarla git.",
+                    "Code 4": "Durum kontrol altında, tehlike yok.",
+                    "Code 5": "Gizli operasyon, telsiz sessiz.",
+                    "APB": "Tüm birimlere duyuru. Aranan kişi/araç bildirimi.",
+                    "BOLO": "Be On Look Out - Dikkatli olun, şüpheli aranıyor.",
+                    "Suspect": "Şüpheli kişi.",
+                    "Custody": "Gözaltı. Şüpheliyi merkeze götürmek.",
+                    "Miranda": "Hakları okuma. 'Sessiz kalma hakkınız var...'",
+                    "Felony Stop": "Yüksek riskli araç durdurma. Silahlı olabilir.",
+                    "Pursuit": "Araç takibi.",
+                    "Spike Strip": "Lastik patlatma şeridi.",
+                    "Taser": "Elektroşok tabancası.",
+                    "Backup": "Yedek/destek kuvvet.",
+                    "Clear": "Bölge temiz, güvenli."
+                }
+            },
+            "SASP (Eyalet Polisi)": {
+                "icon": "🚔",
+                "terms": {
+                    "State Trooper": "Eyalet polisi memuru.",
+                    "Highway Patrol": "Otoyol devriyesi.",
+                    "Jurisdiction": "Yetki alanı. Hangi bölgeden sorumlu olduğu.",
+                    "Radar": "Hız tespit cihazı.",
+                    "Traffic Stop": "Trafik kontrolü için araç durdurma.",
+                    "DUI": "Alkollü araç kullanma.",
+                    "Reckless Driving": "Tehlikeli araç kullanma.",
+                    "Citation": "Trafik cezası.",
+                    "Impound": "Araca el koyma, çekici çağırma.",
+                    "Registration": "Araç ruhsatı.",
+                    "License": "Ehliyet.",
+                    "Warrant": "Arama/tutuklama emri.",
+                    "Felony": "Ağır suç.",
+                    "Misdemeanor": "Hafif suç.",
+                    "State Lines": "Eyalet sınırları.",
+                    "Patrol": "Devriye görevi."
+                }
+            },
+            "Illegal/Mafya": {
+                "icon": "🔫",
+                "terms": {
+                    "Gang": "Çete, suç örgütü.",
+                    "Turf": "Çetenin kontrol ettiği bölge.",
+                    "Colors": "Çete renkleri. Kıyafet ve bandana renkleri.",
+                    "OG": "Original Gangster. Çetenin kurucusu veya kıdemli üyesi.",
+                    "Set": "Çetenin alt grubu.",
+                    "Drive-by": "Araçtan ateş açma.",
+                    "Hit": "Suikast, kiralık öldürme.",
+                    "Connect": "Uyuşturucu tedarikçisi.",
+                    "Plug": "Malzeme sağlayan kişi.",
+                    "Trap House": "Uyuşturucu satış noktası.",
+                    "Cook": "Uyuşturucu üretmek.",
+                    "Dirty Money": "Kara para, yasadışı gelir.",
+                    "Launder": "Kara para aklamak.",
+                    "Stash": "Gizli depo, saklama yeri.",
+                    "Heat": "Polis baskısı, dikkat çekmek.",
+                    "Snitch": "Muhbir, ispiyoncu.",
+                    "Rat": "Muhbir (hakaret amaçlı).",
+                    "Whack": "Birini öldürmek.",
+                    "Crew": "Ekip, grup.",
+                    "Beef": "Çeteler arası düşmanlık/sorun.",
+                    "Green Light": "Öldürme emri verilmiş.",
+                    "Hustle": "Yasadışı iş yapmak.",
+                    "Run": "Teslimat yapmak.",
+                    "Strap": "Silah.",
+                    "Piece": "Silah.",
+                    "Heater": "Silah.",
+                    "Roll": "Birlikte gitmek, yanında olmak."
+                }
+            },
+            "EMS (Sağlık)": {
+                "icon": "🏥",
+                "terms": {
+                    "EMS": "Emergency Medical Services - Acil sağlık hizmetleri.",
+                    "Paramedic": "Paramedik, sağlık görevlisi.",
+                    "EMT": "Emergency Medical Technician - Acil tıp teknisyeni.",
+                    "Respond": "Çağrıya cevap vermek, olay yerine gitmek.",
+                    "Patient": "Hasta.",
+                    "Vitals": "Yaşamsal değerler (nabız, tansiyon vb.).",
+                    "CPR": "Kalp masajı ve suni solunum.",
+                    "Stable": "Durumu stabil, tehlike yok.",
+                    "Critical": "Kritik durumda.",
+                    "DOA": "Dead on Arrival - Olay yerinde ölü bulundu.",
+                    "Trauma": "Ağır yaralanma.",
+                    "GSW": "Gunshot Wound - Ateşli silah yarası.",
+                    "Overdose": "Aşırı doz.",
+                    "Transport": "Hastaneye nakil.",
+                    "ER": "Emergency Room - Acil servis.",
+                    "Medevac": "Helikopterle hasta nakli.",
+                    "Stretcher": "Sedye.",
+                    "Defibrillator": "Kalp şoku cihazı.",
+                    "Triage": "Hastaları aciliyet sırasına göre ayırma.",
+                    "Code Blue": "Kalp durması, acil müdahale."
+                }
+            },
+            "Telsiz Kodları": {
+                "icon": "📻",
+                "terms": {
+                    "10-1": "Zayıf çekim.",
+                    "10-2": "İyi çekim.",
+                    "10-3": "Kanalı boşalt, acil trafik var.",
+                    "10-4": "Tamam, anlaşıldı.",
+                    "10-5": "Mesajı ilet.",
+                    "10-6": "Meşgulüm.",
+                    "10-7": "Görev dışı.",
+                    "10-8": "Görevdeyim.",
+                    "10-9": "Tekrar et.",
+                    "10-10": "Görev bitti, hazırım.",
+                    "10-11": "Köpek birimi.",
+                    "10-12": "Ziyaretçi/sivil var.",
+                    "10-13": "Hava/yol durumu.",
+                    "10-14": "Şüpheli kişi.",
+                    "10-15": "Gözaltına alındı.",
+                    "10-16": "Ev içi şiddet.",
+                    "10-17": "Evrak/belge talebi.",
+                    "10-18": "Acele tamamla.",
+                    "10-19": "Merkeze dön.",
+                    "10-20": "Konum.",
+                    "10-21": "Telefonla ara.",
+                    "10-22": "İptal.",
+                    "10-23": "Olay yerine vardım.",
+                    "10-27": "Ehliyet sorgusu.",
+                    "10-28": "Araç plaka sorgusu.",
+                    "10-29": "Sabıka sorgusu.",
+                    "10-32": "Silahlı kişi.",
+                    "10-50": "Trafik kazası.",
+                    "10-55": "Alkollü sürücü.",
+                    "10-66": "Şüpheli araç.",
+                    "10-79": "Bomba ihbarı.",
+                    "10-80": "Takip.",
+                    "10-90": "Banka alarmı.",
+                    "10-99": "Acil durum, memur tehlikede!"
+                }
+            }
+        };
+
+        let currentCategory = null;
+
+        // Render categories
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = '';
+
+            for (const [name, data] of Object.entries(fivemData)) {
+                const termCount = Object.keys(data.terms).length;
+                const card = document.createElement('div');
+                card.className = 'category-card';
+                card.onclick = () => showCategory(name);
+                card.innerHTML = `
+                    <div class="category-icon">${data.icon}</div>
+                    <div class="category-info">
+                        <div class="category-name">${name}</div>
+                        <div class="category-count">${termCount} terim</div>
+                    </div>
+                    <span class="category-arrow">→</span>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // Show category terms
+        function showCategory(name) {
+            currentCategory = name;
+            const data = fivemData[name];
+
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('terms-screen').style.display = 'block';
+            document.getElementById('terms-icon').textContent = data.icon;
+            document.getElementById('terms-title').textContent = name;
+
+            renderTerms(data.terms);
+        }
+
+        // Render terms
+        function renderTerms(terms, searchQuery = '') {
+            const container = document.getElementById('terms-list');
+            container.innerHTML = '';
+
+            const filteredTerms = Object.entries(terms).filter(([term, desc]) => {
+                if (!searchQuery) return true;
+                return term.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                       desc.toLowerCase().includes(searchQuery.toLowerCase());
+            });
+
+            if (filteredTerms.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <p>Sonuç bulunamadı</p>
+                    </div>
+                `;
+                return;
+            }
+
+            for (const [term, description] of filteredTerms) {
+                const card = document.createElement('div');
+                card.className = 'term-card';
+                card.onclick = () => card.classList.toggle('expanded');
+                card.innerHTML = `
+                    <div class="term-header">
+                        <span class="term-name">${term}</span>
+                        <span class="term-expand">▼</span>
+                    </div>
+                    <div class="term-description">${description}</div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // Go back
+        function goBack() {
+            document.getElementById('home-screen').style.display = 'block';
+            document.getElementById('terms-screen').style.display = 'none';
+            document.getElementById('terms-search').value = '';
+            currentCategory = null;
+        }
+
+        // Global search
+        function globalSearch(query) {
+            const container = document.getElementById('search-results');
+            const categoriesContainer = document.getElementById('categories');
+
+            if (!query) {
+                container.style.display = 'none';
+                categoriesContainer.style.display = 'grid';
+                return;
+            }
+
+            container.style.display = 'block';
+            categoriesContainer.style.display = 'none';
+
+            const results = [];
+            for (const [catName, catData] of Object.entries(fivemData)) {
+                for (const [term, desc] of Object.entries(catData.terms)) {
+                    if (term.toLowerCase().includes(query.toLowerCase()) ||
+                        desc.toLowerCase().includes(query.toLowerCase())) {
+                        results.push({ category: catName, icon: catData.icon, term, description: desc });
+                    }
+                }
+            }
+
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🔍</div>
+                        <p>Sonuç bulunamadı</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `<div class="search-results-title">${results.length} sonuç bulundu</div>`;
+
+            for (const result of results) {
+                const card = document.createElement('div');
+                card.className = 'search-result-card term-card';
+                card.onclick = () => card.classList.toggle('expanded');
+                card.innerHTML = `
+                    <div class="search-result-category">${result.icon} ${result.category}</div>
+                    <div class="term-header">
+                        <span class="term-name">${result.term}</span>
+                        <span class="term-expand">▼</span>
+                    </div>
+                    <div class="term-description">${result.description}</div>
+                `;
+                container.appendChild(card);
+            }
+        }
+
+        // Event listeners
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            globalSearch(e.target.value);
+        });
+
+        document.getElementById('terms-search').addEventListener('input', (e) => {
+            if (currentCategory) {
+                renderTerms(fivemData[currentCategory].terms, e.target.value);
+            }
+        });
+
+        // PWA Install
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-banner').style.display = 'block';
+        });
+
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((result) => {
+                    deferredPrompt = null;
+                    document.getElementById('install-banner').style.display = 'none';
+                });
+            }
+        }
+
+        function closeInstallBanner() {
+            document.getElementById('install-banner').style.display = 'none';
+        }
+
+        // Initialize
+        renderCategories();
+    </script>
+</body>
+</html>
